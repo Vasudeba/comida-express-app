@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#A32A2E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Comida Express">
+<title>Comida Express · Jugos y Licuados · Pide en línea</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --guinda:#A32A2E; --guinda-osc:#7E1E22; --rojo:#D8282F; --caramelo:#D38535; --amarillo:#FFC93C;
+  --sol:#FFE08A; --crema:#FFF8EC; --tinta:#3B1D14; --gris:#7A5E52; --borde:#F2DEC4; --verde:#1FA855; --radio:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--crema);color:var(--tinta);
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+.app{max-width:560px;margin:0 auto;position:relative}
+.script{font-family:'Lobster',cursive;font-weight:400}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+img{display:block;max-width:100%}
+
+/* ---------- Encabezado ---------- */
+.hero{background:linear-gradient(160deg,var(--amarillo) 0%,#F7A93A 55%,var(--caramelo) 100%);
+  padding:16px 18px 24px;border-radius:0 0 34px 34px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-60px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.18)}
+.top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.logo{width:76px;height:76px;border-radius:50%;flex:none;box-shadow:0 0 0 4px #fff,0 6px 16px rgba(59,29,20,.25);overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.marca h1{font-family:'Lobster',cursive;font-weight:400;font-size:32px;line-height:1;color:var(--guinda);white-space:nowrap}
+.marca p{font-weight:900;font-size:13px;color:var(--guinda-osc);margin-top:3px}
+.estado{position:relative;z-index:1;margin-top:14px;font-weight:900;font-size:12.5px;padding:6px 11px;border-radius:99px;background:var(--tinta);color:#fff;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.estado i{width:8px;height:8px;border-radius:50%;background:#999;display:block}
+.estado.abierto i{background:#3BE37A;box-shadow:0 0 0 3px rgba(59,227,122,.3)}
+.estado.cerrado i{background:#FF5A5F}
+.saludo{font-family:'Lobster',cursive;font-weight:400;font-size:34px;line-height:1.08;margin:10px 0 6px;color:var(--tinta);position:relative;z-index:1}
+.saludo span{color:var(--guinda)}
+.sub{font-weight:800;font-size:15px;position:relative;z-index:1;color:var(--tinta)}
+.chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
+.chip{background:rgba(255,255,255,.55);border:1.5px solid rgba(255,255,255,.9);padding:7px 12px;border-radius:99px;
+  font-weight:900;font-size:13px;text-decoration:none;display:inline-flex;gap:6px;align-items:center;color:var(--tinta)}
+.cintas{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1;flex-wrap:wrap}
+.cinta{background:var(--guinda);color:#fff;font-weight:900;font-size:12px;padding:6px 10px;border-radius:8px}
+
+
+/* ---------- Franja de descarga ---------- */
+.descarga{background:var(--guinda);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;position:relative;overflow:hidden}
+.descarga::before{content:"";position:absolute;right:-40px;top:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,201,60,.18)}
+.descarga .dc{max-width:528px;margin:0 auto;position:relative;text-align:center}
+.descarga .slogan{font-family:'Lobster',cursive;font-size:25px;line-height:1.1;color:var(--amarillo);padding:0 26px}
+.descarga .sub2{font-size:13.5px;font-weight:800;margin:6px 0 12px;line-height:1.35;opacity:.95}
+.descarga .opciones{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.descarga .opcion{background:rgba(255,255,255,.1);border:2px solid rgba(255,201,60,.55);border-radius:18px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+.descarga .num{position:absolute;top:-10px;left:-6px;width:26px;height:26px;border-radius:50%;background:var(--amarillo);color:var(--tinta);font-weight:900;font-size:14px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.descarga .qr{background:#fff;border-radius:12px;padding:5px}
+.descarga .qr img{width:92px;height:92px;image-rendering:pixelated}
+.descarga .o{align-self:center;font-family:'Lobster',cursive;font-size:22px;color:var(--amarillo)}
+.descarga .bt{flex:1;width:100%;max-width:150px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--amarillo);color:var(--tinta);font-weight:900;font-size:16px;line-height:1.15;padding:10px;border-radius:14px;box-shadow:0 4px 0 #C99A1E}
+.descarga .bt .ico{font-size:26px}
+.descarga .bt:active{transform:translateY(2px);box-shadow:0 2px 0 #C99A1E}
+.descarga .et{font-size:12px;font-weight:800;line-height:1.25;opacity:.95}
+.descarga .cerrarD{position:absolute;right:-8px;top:-6px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:18px;font-weight:900}
+.hoja .pasos{margin-top:12px;display:grid;gap:10px}
+.hoja .paso{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:12px 14px;font-weight:800;font-size:15px;line-height:1.4}
+.hoja .paso b{color:var(--guinda)}
+body.instalada .descarga{display:none}
+.hero.pegado{border-radius:0 0 34px 34px}
+
+/* ---------- Secciones ---------- */
+section{padding:22px 16px 4px}
+.tit{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;gap:10px}
+.tit h2{font-family:'Lobster',cursive;font-weight:400;font-size:28px;color:var(--guinda)}
+.tit small{font-weight:800;color:var(--gris);font-size:13px;text-align:right}
+
+/* Combos */
+.combos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+.combos::-webkit-scrollbar{display:none}
+.combo{flex:none;width:78%;scroll-snap-align:start;background:#fff;border-radius:var(--radio);border:2px solid var(--borde);overflow:hidden;display:flex;flex-direction:column}
+.combo .fotos{display:grid;grid-template-columns:1fr 1fr;height:120px;background:var(--sol)}
+.combo .fotos.una{grid-template-columns:1fr}
+.combo .fotos img{width:100%;height:120px;object-fit:cover}
+.combo .cuerpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.combo .num{font-weight:900;font-size:12px;color:#fff;background:var(--rojo);align-self:flex-start;padding:3px 8px;border-radius:6px}
+.combo h3{font-weight:900;font-size:16px;line-height:1.25}
+.combo .fila{margin-top:auto}
+
+/* Avisos */
+.avisos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.av{border-radius:16px;padding:12px;font-weight:800;font-size:13px;line-height:1.3;display:flex;gap:8px;align-items:flex-start}
+.av b{display:block;font-weight:900;font-size:14px}
+.av1{background:var(--guinda);color:#fff}
+.av2{background:var(--sol)}
+.av .ic{font-size:22px;line-height:1}
+
+/* Menú */
+.tabs{position:sticky;top:0;z-index:5;background:var(--crema);display:flex;gap:8px;overflow-x:auto;padding:10px 16px;margin:0 -16px 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:9px 14px;border-radius:99px;font-weight:900;font-size:14px;background:#fff;border:2px solid var(--borde)}
+.tab.on{background:var(--guinda);color:#fff;border-color:var(--guinda)}
+.cat{font-family:'Lobster',cursive;font-weight:400;font-size:25px;color:var(--guinda);margin:18px 0 4px}
+.nota-cat{font-size:13px;font-weight:800;color:var(--gris);margin-bottom:10px}
+.grid{display:grid;gap:12px}
+.prod{background:#fff;border-radius:var(--radio);padding:10px;display:flex;gap:12px;border:2px solid var(--borde);align-items:center}
+.prod .foto{width:92px;height:92px;border-radius:16px;flex:none;object-fit:cover;background:var(--sol)}
+.prod .info{flex:1;min-width:0}
+.prod h4{font-weight:900;font-size:16px;line-height:1.15}
+.prod p{font-size:12.5px;color:var(--gris);font-weight:700;margin:3px 0 8px;line-height:1.3}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.precio{font-weight:900;font-size:19px;color:var(--guinda)}
+.precio small{font-size:12px;color:var(--gris);font-weight:800}
+.add{background:var(--rojo);color:#fff;font-weight:900;font-size:14px;padding:9px 14px;border-radius:12px;box-shadow:0 3px 0 var(--guinda-osc);transition:transform .1s;white-space:nowrap}
+.add:active{transform:translateY(2px);box-shadow:0 1px 0 var(--guinda-osc)}
+.qty{display:flex;align-items:center;background:var(--crema);border-radius:12px;border:2px solid var(--borde)}
+.qty button{width:34px;height:34px;font-size:20px;font-weight:900}
+.qty span{min-width:22px;text-align:center;font-weight:900}
+.desayunos{background:var(--guinda);color:#fff;border-radius:var(--radio);padding:16px;display:flex;gap:14px;align-items:center;margin-top:12px}
+.desayunos h4{font-family:'Lobster',cursive;font-weight:400;font-size:24px}
+.desayunos p{font-size:13.5px;font-weight:700;opacity:.92;margin:4px 0 10px}
+.desayunos a{display:inline-block;background:var(--amarillo);color:var(--tinta);font-weight:900;font-size:14px;padding:9px 14px;border-radius:12px;text-decoration:none}
+
+/* Info */
+.card{background:#fff;border:2px solid var(--borde);border-radius:var(--radio);padding:14px 16px}
+.info-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1.5px dashed var(--borde)}
+.info-row:last-child{border:0}
+.info-row .ic{font-size:22px;width:30px;text-align:center}
+.info-row b{display:block;font-weight:900}
+.info-row span,.info-row a{font-size:14px;color:var(--gris);font-weight:700}
+.instalar{background:var(--sol);border-radius:var(--radio);padding:16px;margin-top:12px;font-size:14px;font-weight:700}
+.instalar h3{font-weight:900;font-size:17px;margin-bottom:6px}
+.instalar ol{padding-left:18px;line-height:1.55}
+footer{text-align:center;color:var(--gris);font-size:12px;font-weight:700;padding:26px 16px 10px}
+
+/* Barra de pedido */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+.barra button{pointer-events:auto;max-width:528px;margin:0 auto;width:100%;display:flex;align-items:center;gap:12px;background:var(--guinda);color:#fff;
+  padding:14px 18px;border-radius:18px;font-weight:900;font-size:16px;box-shadow:0 10px 30px rgba(59,29,20,.35);transform:translateY(140%);transition:transform .25s}
+.barra.ver button{transform:none}
+.barra .n{background:var(--amarillo);color:var(--tinta);border-radius:10px;min-width:30px;height:30px;display:grid;place-items:center}
+.barra .t{margin-left:auto;font-size:19px}
+
+/* Hojas */
+.velo{position:fixed;inset:0;background:rgba(59,29,20,.55);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--crema);border-radius:26px 26px 0 0;max-height:92vh;overflow:auto;
+  transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:8px 16px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+.hoja.on{transform:none}
+@media (min-width:560px){.hoja{left:50%;transform:translate(-50%,105%)}.hoja.on{transform:translate(-50%,0)}}
+.asa{width:44px;height:5px;border-radius:9px;background:#DCC6AE;margin:4px auto 12px}
+.hoja h2{font-weight:900;font-size:22px;line-height:1.2;padding-right:40px}
+.hoja .cerrar{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:#fff;font-size:20px;font-weight:900;border:2px solid var(--borde)}
+.hoja .hfoto{width:100%;height:170px;object-fit:cover;border-radius:18px;margin-bottom:12px;background:var(--sol)}
+.op-tit{font-weight:900;margin:16px 0 8px;font-size:15px}
+.op-tit small{color:var(--gris);font-weight:700}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{padding:9px 13px;border-radius:12px;background:#fff;border:2px solid var(--borde);font-weight:800;font-size:14px}
+.op.on{border-color:var(--rojo);background:#FFE9DE}
+.linea{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1.5px dashed var(--borde)}
+.linea img{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none}
+.linea .d{flex:1;min-width:0}
+.linea .d b{font-weight:900;display:block;line-height:1.2}
+.linea .d small{color:var(--gris);font-weight:700;font-size:12.5px}
+.linea .pr{font-weight:900;min-width:54px;text-align:right}
+label.campo{display:block;margin-top:14px;font-weight:900;font-size:14px}
+.campo input,.campo textarea,.campo select{display:block;width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:2px solid var(--borde);
+  background:#fff;font:700 15px 'Nunito',sans-serif;color:var(--tinta);outline:none}
+.campo input:focus,.campo textarea:focus,.campo select:focus{border-color:var(--rojo)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.seg button{padding:12px 8px;border-radius:14px;background:#fff;border:2px solid var(--borde);font-weight:900;font-size:14px;line-height:1.2}
+.seg button small{display:block;font-weight:700;font-size:11.5px;color:var(--gris);margin-top:2px}
+.seg button.on{border-color:var(--rojo);background:#FFE9DE}
+.totales{margin-top:16px;background:#fff;border-radius:16px;padding:14px;border:2px solid var(--borde)}
+.totales div{display:flex;justify-content:space-between;font-weight:800;padding:3px 0}
+.totales .g{font-size:22px;font-weight:900;border-top:2px solid var(--borde);margin-top:6px;padding-top:8px;color:var(--guinda)}
+.totales .nota{font-size:12.5px;color:var(--gris);font-weight:700;display:block}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;background:var(--verde);color:#fff;padding:16px;border-radius:16px;
+  font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 4px 0 #168443}
+.wa.off{background:#BCA99B;box-shadow:none;pointer-events:none}
+.nota{font-size:12.5px;color:var(--gris);font-weight:700;text-align:center;margin-top:10px;line-height:1.4}
+.aviso{background:#FFE3E3;color:#8A1C1C;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;margin-top:12px}
+.vacio{text-align:center;padding:30px 0;color:var(--gris);font-weight:800}
+.vacio div{font-size:54px}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-150%);background:var(--tinta);color:#fff;
+  padding:10px 16px;border-radius:99px;font-weight:900;font-size:14px;z-index:50;transition:transform .25s;max-width:90%;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="descarga" id="descarga">
+  <div class="dc">
+    <div class="slogan">¡El sabor de casa, a un toque de distancia!</div>
+    <p class="sub2">Descarga la app gratis y pide tu antojo en segundos, sin filas. Elige cómo:</p>
+    <div class="opciones">
+      <div class="opcion">
+        <span class="num">1</span>
+        <div class="qr"><img src="qr.png" alt="Código QR para abrir la app de Comida Express"></div>
+        <span class="et">Escanea el código<br>con tu cámara</span>
+      </div>
+      <div class="o">o</div>
+      <div class="opcion">
+        <span class="num">2</span>
+        <button class="bt" id="btnInstalar"><span class="ico">📲</span>Descargar<br>la app</button>
+        <span class="et">Toca el botón<br>desde tu celular</span>
+      </div>
+    </div>
+    <button class="cerrarD" id="cerrarDescarga" aria-label="Ocultar aviso">×</button>
+  </div>
+</div>
+<div class="app">
+
+<header class="hero">
+  <div class="top">
+    <div class="logo"><img src="logo.png" alt="Logotipo de Comida Express, Jugos y Licuados"></div>
+    <div class="marca">
+      <h1>Comida Express</h1>
+      <p>Jugos y Licuados · Culiacán</p>
+    </div>
+  </div>
+  <div class="estado" id="estado"><i></i><span>…</span></div>
+  <h2 class="saludo">Ordena desde aquí,<br><span>recoge o te lo llevamos.</span></h2>
+  <p class="sub" id="subHorario">Baguettes, tortas, antojitos, jugos y licuados.</p>
+  <div class="cintas"><span class="cinta">🛵 Servicio a domicilio</span><span class="cinta">💳 Aceptamos tarjetas</span></div>
+  <div class="chips">
+    <a class="chip" href="#combos">⭐ Combos</a>
+    <a class="chip" href="#menu">🍽️ Menú</a>
+    <a class="chip" href="#info">📍 Ubicación</a>
+    <button class="chip" id="compartir">🔗 Compartir</button>
+  </div>
+</header>
+
+<section id="combos">
+  <div class="tit"><h2>Combos</h2><small>¡Los más pedidos!</small></div>
+  <div class="combos" id="combosList"></div>
+  <div class="avisos">
+    <div class="av av1"><span class="ic">🛵</span><div><b>Ordene y recoja</b>o pide servicio a domicilio (área limitada).</div></div>
+    <div class="av av2"><span class="ic">💳</span><div><b>Todas las tarjetas</b>Visa y MasterCard, o efectivo.</div></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="tit"><h2>Menú</h2><small>Precios en pesos</small></div>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="menuList"></div>
+  <div class="desayunos">
+    <div style="font-size:46px">🍳</div>
+    <div>
+      <h4>Desayunos y comidas</h4>
+      <p>Pregunta por el menú del día.</p>
+      <a id="waDesayunos" href="#" target="_blank" rel="noopener">Preguntar por WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="tit"><h2>Visítanos</h2></div>
+  <div class="card">
+    <div class="info-row"><div class="ic">📍</div><div><b>Juan José Ríos y Rubí No. 98</b>
+      <a id="mapa" href="#" target="_blank" rel="noopener">Col. Almada, Culiacán, Sin. · Abrir en Maps ↗</a></div></div>
+    <div class="info-row"><div class="ic">🕑</div><div><b>Horario</b><span id="horarioTxt"></span></div></div>
+    <div class="info-row"><div class="ic">📲</div><div><b>WhatsApp</b><a id="waInfo" href="#" target="_blank" rel="noopener"></a></div></div>
+    <div class="info-row"><div class="ic">☎️</div><div><b>Teléfono</b><a id="telInfo" href="#"></a></div></div>
+    <div class="info-row"><div class="ic">💳</div><div><b>Formas de pago</b><span>Efectivo y todas las tarjetas (Visa, MasterCard)</span></div></div>
+  </div>
+  <div class="instalar">
+    <h3>📲 Lleva la app en tu celular</h3>
+    <ol>
+      <li><b>iPhone:</b> en Safari toca <b>Compartir</b> → <b>Agregar a pantalla de inicio</b>.</li>
+      <li><b>Android:</b> en Chrome toca <b>⋮</b> → <b>Agregar a la pantalla principal</b>.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>Comida Express · Jugos y Licuados · Culiacán, Sinaloa</footer>
+</div>
+
+<div class="barra" id="barra"><button id="verCarrito"><span class="n" id="nItems">0</span> Ver mi pedido <span class="t" id="tBarra">$0</span></button></div>
+<div class="velo" id="velo"></div>
+<div class="hoja" id="hojaProd" role="dialog" aria-modal="true"></div>
+
+<div class="hoja" id="hojaCarrito" role="dialog" aria-modal="true">
+  <div class="asa"></div><button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+  <h2>Mi pedido</h2>
+  <div id="lineas"></div>
+  <div id="formPedido">
+    <div class="op-tit">¿Cómo lo quieres?</div>
+    <div class="seg" id="segEntrega">
+      <button data-entrega="recoger" class="on">🥡 Recoger<small>en el local</small></button>
+      <button data-entrega="domicilio">🛵 A domicilio<small>área limitada</small></button>
+    </div>
+    <label class="campo">Tu nombre<input id="fNombre" autocomplete="name" placeholder="¿A nombre de quién?"></label>
+    <label class="campo" id="campoDir" hidden>Dirección de entrega<textarea id="fDir" rows="2" placeholder="Calle, número, colonia y referencias"></textarea></label>
+    <label class="campo"><span id="lblHora">¿A qué hora pasas?</span><select id="fHora"></select></label>
+    <div class="op-tit">¿Cómo pagas?</div>
+    <div class="seg" id="segPago">
+      <button data-pago="Efectivo" class="on">💵 Efectivo</button>
+      <button data-pago="Tarjeta">💳 Tarjeta<small>Visa / MasterCard</small></button>
+    </div>
+    <label class="campo">Notas (opcional)<textarea id="fNotas" rows="2" placeholder="Ej. sin cebolla, salsa aparte…"></textarea></label>
+    <div class="totales">
+      <div><span>Productos</span><span id="tProductos">0</span></div>
+      <div class="g"><span>Total</span><span id="tTotal">$0</span></div>
+      <span class="nota" id="notaEnvio" hidden>+ costo de envío, que te confirmamos por WhatsApp.</span>
+    </div>
+    <div class="aviso" id="avisoCerrado" hidden></div>
+    <a class="wa off" id="btnWA" href="#" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      Enviar pedido por WhatsApp</a>
+    <p class="nota" id="notaWA">Se abrirá WhatsApp con tu pedido listo. Solo toca <b>Enviar</b>.<br>Te confirmamos por el mismo chat.</p>
+  </div>
+</div>
+
+<div class="hoja" id="hojaInstalar" role="dialog" aria-modal="true">
+  <div class="asa"></div><button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+  <h2>Descarga la app en tu celular</h2>
+  <p style="color:var(--gris);font-weight:700;font-size:14px;margin-top:6px">Queda en tu pantalla de inicio con el logo de Comida Express. Es gratis y casi no ocupa espacio.</p>
+  <div class="pasos" id="pasosInstalar"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN DEL NEGOCIO — edita aquí
+   ========================================================= */
+const NEGOCIO = {
+  nombre: "Comida Express",
+  whatsapp: "526673150881",          // WhatsApp que recibe los pedidos (52 + 10 dígitos)
+  whatsappVisible: "(667) 315 08 81",
+  telefono: "6677157480",
+  telefonoVisible: "(667) 715 74 80",
+  abre: null,                        // hora de apertura "HH:MM" (pendiente de confirmar con el negocio)
+  primerHorario: "07:00",            // mientras no haya "abre": primer horario de recogida que ofrece la app (no se muestra como apertura)
+  cierra: "14:30",                   // servicio hasta las 2:30 pm
+  diasCerrado: [],                   // 0=domingo … 6=sábado
+  zonaHoraria: "America/Mazatlan",
+  mapa: "https://www.google.com/maps/search/?api=1&query=Juan+Jos%C3%A9+R%C3%ADos+y+Rub%C3%AD+98%2C+Almada%2C+Culiac%C3%A1n%2C+Sinaloa"
+};
+
+/* Opciones reutilizables. p = diferencia de precio respecto al precio base */
+const PAPAS = {t:"Extras", u:false, l:[{n:"Con papas", p:35}]};
+const TAMANO = (chico, grande) => ({t:"Tamaño", u:true, l:[{n:"Chico",p:0},{n:"Grande",p:grande-chico}]});
+
+/* Menú con precios del menú digital (precios nuevos) */
+const MENU = [
+  { id:"baguettes", cat:"Baguettes", icono:"🥖", items:[
+    { id:"bag-trad", nombre:"Baguette tradicional", desc:"La clásica de la casa.", precio:79, foto:"baguette.jpg", opciones:[PAPAS] },
+    { id:"bag-asada", nombre:"Baguette de asada o pechuga de pollo", desc:"Elige asada o pechuga de pollo.", precio:94, foto:"baguette2.jpg",
+      opciones:[{t:"Relleno", u:true, l:[{n:"Asada",p:0},{n:"Pechuga de pollo",p:0}]}, PAPAS] },
+    { id:"bag-esp", nombre:"Baguette especial", desc:"Nuestra baguette especial.", precio:110, foto:"baguette.jpg", opciones:[PAPAS] },
+  ]},
+  { id:"sandwiches", cat:"Sandwiches", icono:"🥪", nota:"Pan grueso o delgado.", items:[
+    { id:"san-trad", nombre:"Sandwich tradicional", desc:"En pan grueso o delgado.", precio:60, foto:"sandwich.jpg",
+      opciones:[{t:"Pan", u:true, l:[{n:"Grueso",p:0},{n:"Delgado",p:-15}]}, PAPAS] },
+    { id:"san-asada", nombre:"Sandwich de asada, pollo, cochinita o atún", desc:"Elige tu relleno favorito.", precio:82, foto:"sandwich.jpg",
+      opciones:[{t:"Relleno", u:true, l:[{n:"Asada",p:0},{n:"Pechuga de pollo",p:0},{n:"Cochinita",p:0},{n:"Atún",p:0}]},
+                {t:"Pan", u:true, l:[{n:"Grueso",p:0},{n:"Delgado",p:-6}]}, PAPAS] },
+    { id:"san-esp", nombre:"Sandwich especial", desc:"En pan grueso o delgado.", precio:95, foto:"sandwich.jpg",
+      opciones:[{t:"Pan", u:true, l:[{n:"Grueso",p:0},{n:"Delgado",p:-9}]}, PAPAS] },
+  ]},
+  { id:"tortas", cat:"Tortas", icono:"🥙", items:[
+    { id:"tor-trad", nombre:"Torta tradicional", desc:"Pídela con papas o ahogada.", precio:60, foto:"torta.jpg",
+      opciones:[{t:"Extras", u:false, l:[{n:"Con papas",p:35},{n:"Ahogada (con caldo)",p:28}]}] },
+    { id:"tor-asada", nombre:"Torta de asada, pollo o cochinita", desc:"Elige tu relleno favorito.", precio:82, foto:"ahogada.jpg",
+      opciones:[{t:"Relleno", u:true, l:[{n:"Asada",p:0},{n:"Pechuga de pollo",p:0},{n:"Cochinita",p:0}]},
+                {t:"Extras", u:false, l:[{n:"Con papas",p:35},{n:"Ahogada (con caldo)",p:28}]}] },
+    { id:"tor-esp", nombre:"Torta especial", desc:"Nuestra torta especial.", precio:95, foto:"torta.jpg",
+      opciones:[{t:"Extras", u:false, l:[{n:"Con papas",p:35},{n:"Ahogada (con caldo)",p:28}]}] },
+  ]},
+  { id:"antojitos", cat:"Antojitos", icono:"🍔", items:[
+    { id:"hamburguesa", nombre:"Hamburguesa con papas", desc:"Acompañada de papas a la francesa.", precio:115, foto:"hamburguesa.jpg" },
+    { id:"papas", nombre:"Orden de papas", desc:"Papas a la francesa.", precio:58, foto:"papas.jpg" },
+    { id:"mol-esp", nombre:"Molletes especiales", desc:"Nuestros molletes especiales.", precio:84, foto:"molletes.jpg" },
+    { id:"mol-sen", nombre:"Molletes sencillos", desc:"La versión clásica.", precio:62, foto:"molletes.jpg" },
+    { id:"nachos-esp", nombre:"Nachos especiales", desc:"Nuestros nachos especiales.", precio:98, foto:"nachos2.jpg" },
+    { id:"nachos-sen", nombre:"Nachos sencillos", desc:"Con queso.", precio:74, foto:"nachos.jpg" },
+    { id:"ques-esp", nombre:"Quesadilla de harina especial", desc:"Tortilla de harina.", precio:72, foto:"quesadilla.jpg" },
+    { id:"ques-sen", nombre:"Quesadilla de harina sencilla", desc:"Tortilla de harina con queso.", precio:52, foto:"quesadilla.jpg" },
+    { id:"burr-paq", nombre:"Burritos de harina · paquete de 3", desc:"Machaca, chilorio y frijol.", precio:60, foto:"burritos.jpg" },
+    { id:"burr-pza", nombre:"Burrito de harina · pieza", desc:"Elige tu relleno.", precio:26, foto:"burritos.jpg",
+      opciones:[{t:"Relleno", u:true, l:[{n:"Machaca",p:0},{n:"Chilorio",p:0},{n:"Frijol",p:0}]}] },
+  ]},
+  { id:"ensaladas", cat:"Ensaladas", icono:"🥗", items:[
+    { id:"ens-chica", nombre:"Ensalada chica", desc:"Fresca y abundante.", precio:140, foto:"ensalada.jpg" },
+    { id:"ens-mini", nombre:"Ensalada mini", desc:"Para acompañar.", precio:80, foto:"ensalada.jpg" },
+  ]},
+  { id:"jugos", cat:"Jugos", icono:"🍊", nota:"Tamaño chico o grande.", items:[
+    { id:"j-naranja", nombre:"Jugo de naranja", desc:"Natural.", precio:38, foto:"jugos.jpg", opciones:[TAMANO(38,67)] },
+    { id:"j-zanahoria", nombre:"Jugo de zanahoria", desc:"Natural.", precio:52, foto:"jugos.jpg", opciones:[TAMANO(52,75)] },
+    { id:"j-mixto", nombre:"Jugo mixto", desc:"Combinado.", precio:49, foto:"jugos.jpg", opciones:[TAMANO(49,72)] },
+    { id:"j-yogurt", nombre:"Yogurt o escamocha", desc:"Con fruta fresca.", precio:52, foto:"jugos.jpg",
+      opciones:[{t:"¿Cuál?", u:true, l:[{n:"Yogurt",p:0},{n:"Escamocha",p:0}]}, TAMANO(52,78)] },
+    { id:"j-fruta", nombre:"Fruta picada", desc:"Fruta fresca de temporada.", precio:42, foto:"jugos.jpg", opciones:[TAMANO(42,68)] },
+  ]},
+  { id:"licuados", cat:"Licuados", icono:"🥤", nota:"Tamaño chico o grande.", items:[
+    { id:"l-1", nombre:"Licuado de 1 ingrediente", desc:"Dinos de qué lo quieres.", precio:36, foto:"licuados.jpg", pide:"¿De qué lo quieres?", opciones:[TAMANO(36,64)] },
+    { id:"l-2", nombre:"Licuado de 2 ingredientes", desc:"Dinos de qué lo quieres.", precio:44, foto:"licuados.jpg", pide:"¿De qué lo quieres? (2 ingredientes)", opciones:[TAMANO(44,70)] },
+    { id:"l-fresa", nombre:"Licuado de fresa", desc:"Con fresa natural.", precio:48, foto:"licuados.jpg", opciones:[TAMANO(48,78)] },
+    { id:"l-fresa-comb", nombre:"Licuado de fresa combinado", desc:"Fresa con tu combinación favorita.", precio:55, foto:"licuados.jpg", pide:"¿Con qué lo combinamos? (opcional)", pideOpcional:true, opciones:[TAMANO(55,85)] },
+  ]},
+];
+
+const COMBOS = [
+  { id:"combo1", nombre:"Combo #1", desc:"½ baguette de jamón y queso + ½ ensalada", precio:110, fotos:["baguette.jpg","ensalada.jpg"] },
+  { id:"combo2", nombre:"Combo #2", desc:"Torta de cochinita con papas + refresco 600 ml (Pepsi)", precio:125, fotos:["ahogada.jpg","papas.jpg"] },
+  { id:"combo3", nombre:"Combo #3", desc:"1 sandwich de pechuga + ½ ensalada", precio:130, fotos:["sandwich.jpg","ensalada.jpg"] },
+  { id:"combo4", nombre:"Combo #4", desc:"Nachos especiales + refresco 600 ml (Pepsi)", precio:110, fotos:["nachos2.jpg"] },
+  { id:"combo5", nombre:"Combo #5", desc:"Hamburguesa con papas + refresco 600 ml (Pepsi)", precio:125, fotos:["hamburguesa.jpg","papas.jpg"] },
+];
+
+/* =========================================================
+   LÓGICA DE LA APP
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const fmt = n => "$" + n.toLocaleString("es-MX");
+const TODOS = [...MENU.flatMap(c => c.items), ...COMBOS.map(c => ({...c, nombre: c.nombre + " · " + c.desc, corto: c.nombre, foto: c.fotos[0]}))];
+const porId = id => TODOS.find(p => p.id === id);
+const waLink = txt => `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(txt)}`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let carrito = [], entrega = "recoger", pago = "Efectivo";
+try { carrito = JSON.parse(localStorage.getItem("ce_carrito") || "[]"); } catch(e) {}
+const guardar = () => { try { localStorage.setItem("ce_carrito", JSON.stringify(carrito)); } catch(e) {} };
+
+/* --- Hora local del negocio --- */
+function ahora(){
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:NEGOCIO.zonaHoraria,hour12:false,weekday:"short",hour:"2-digit",minute:"2-digit"})
+    .formatToParts(new Date()).reduce((a,x)=>(a[x.type]=x.value,a),{});
+  const dias = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  return { dia: dias[p.weekday], min: (+p.hour % 24) * 60 + +p.minute };
+}
+const aMin = h => { const [a,b] = h.split(":"); return +a*60 + +b; };
+const a12 = m => { let h = Math.floor(m/60), mi = m%60, s = h>=12?"pm":"am"; h = h%12||12; return `${h}:${String(mi).padStart(2,"0")} ${s}`; };
+function estadoHoy(){
+  const {dia,min} = ahora();
+  if(NEGOCIO.diasCerrado.includes(dia)) return "cerrado";
+  if(NEGOCIO.abre && min < aMin(NEGOCIO.abre)) return "antes";
+  return min < aMin(NEGOCIO.cierra) ? "abierto" : "cerrado";
+}
+
+function pintarEstado(){
+  const e = $("#estado"), st = estadoHoy(), ci = a12(aMin(NEGOCIO.cierra));
+  e.className = "estado " + (st === "abierto" ? "abierto" : "cerrado");
+  e.querySelector("span").textContent = st === "abierto" ? (NEGOCIO.abre ? `Abierto · hasta ${ci}` : `Pedidos hasta ${ci}`) : "Cerrado";
+  $("#horarioTxt").textContent = NEGOCIO.abre ? `De ${a12(aMin(NEGOCIO.abre))} a ${ci}` : `Servicio hasta las ${ci}`;
+  $("#subHorario").textContent = st === "abierto"
+    ? `Hoy tomamos pedidos hasta las ${ci}. ¡Pide el tuyo!`
+    : st === "antes" ? `Hoy abrimos a las ${a12(aMin(NEGOCIO.abre))}. Puedes dejar tu pedido listo.`
+    : `Por hoy ya cerramos. Deja tu pedido y te lo confirmamos.`;
+}
+
+/* --- Combos --- */
+function pintarCombos(){
+  $("#combosList").innerHTML = COMBOS.map(c => `
+    <article class="combo">
+      <div class="fotos ${c.fotos.length===1?"una":""}">${c.fotos.map(f=>`<img src="${f}" alt="" loading="lazy">`).join("")}</div>
+      <div class="cuerpo"><span class="num">${c.nombre}</span><h3>${c.desc}</h3>
+        <div class="fila"><span class="precio">${fmt(c.precio)}</span><button class="add" data-add="${c.id}">+ Agregar</button></div></div>
+    </article>`).join("");
+}
+
+/* --- Menú --- */
+function desde(p){ // precio mínimo considerando opciones de una sola elección
+  if(!p.opciones) return p.precio;
+  return p.precio + p.opciones.filter(o=>o.u).reduce((a,o)=>a+Math.min(...o.l.map(x=>x.p)),0);
+}
+function pintarMenu(){
+  $("#tabs").innerHTML = `<button class="tab on" data-tab="combos">⭐ Combos</button>` +
+    MENU.map(c=>`<button class="tab" data-tab="cat-${c.id}">${c.icono} ${c.cat}</button>`).join("");
+  $("#menuList").innerHTML = MENU.map(c=>`
+    <h3 class="cat" id="cat-${c.id}">${c.icono} ${c.cat}</h3>${c.nota?`<p class="nota-cat">${c.nota}</p>`:""}
+    <div class="grid">${c.items.map(p=>{
+      const d = desde(p), varia = p.opciones && p.opciones.some(o=>o.u && o.l.some(x=>x.p!==0));
+      return `<article class="prod">
+        <img class="foto" src="${p.foto}" alt="${esc(p.nombre)}" loading="lazy">
+        <div class="info"><h4>${p.nombre}</h4><p>${p.desc}</p>
+          <div class="fila"><span class="precio">${varia?"<small>desde </small>":""}${fmt(d)}</span>
+          <button class="add" data-add="${p.id}">+ Agregar</button></div></div>
+      </article>`}).join("")}</div>`).join("");
+}
+
+/* --- Hoja de opciones --- */
+let sel = null;
+function abrirProducto(id){
+  const p = porId(id);
+  if(!p.opciones && !p.pide){ agregar(p, [], 1, ""); return; }
+  sel = { p, cant:1, nota:"", elegidas: (p.opciones||[]).map(o => o.u ? [0] : []) };
+  renderProd(); abrir("#hojaProd");
+  setTimeout(()=>{ const i=$("#hojaProd #fPide"); if(i && !p.pideOpcional) i.focus({preventScroll:true}); }, 320);
+}
+function unitSel(){
+  let x = sel.p.precio;
+  (sel.p.opciones||[]).forEach((o,i)=> sel.elegidas[i].forEach(j => x += o.l[j].p));
+  return x;
+}
+function faltaNota(){ return sel.p.pide && !sel.p.pideOpcional && !sel.nota.trim(); }
+function renderProd(){
+  const p = sel.p;
+  $("#hojaProd").innerHTML = `<div class="asa"></div><button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <img class="hfoto" src="${p.foto}" alt="">
+    <h2>${p.nombre}</h2><p style="color:var(--gris);font-weight:700;font-size:14px;margin-top:4px">${p.desc}</p>
+    ${(p.opciones||[]).map((o,i)=>`<div class="op-tit">${o.t} <small>${o.u?"(elige uno)":"(opcional)"}</small></div>
+      <div class="ops">${o.l.map((x,j)=>{
+        const etiqueta = o.u ? (o.l.some(y=>y.p!==0) ? ` · ${fmt(p.precio + x.p)}` : "") : ` +${fmt(x.p)}`;
+        return `<button class="op ${sel.elegidas[i].includes(j)?"on":""}" data-op="${i}-${j}">${x.n}${etiqueta}</button>`}).join("")}</div>`).join("")}
+    ${p.pide?`<label class="campo">${p.pide}<input id="fPide" value="${esc(sel.nota)}" placeholder="Ej. plátano, avena, mamey…"></label>`:""}
+    <div class="fila" style="margin-top:22px">
+      <div class="qty"><button data-q="-1" aria-label="Menos">−</button><span>${sel.cant}</span><button data-q="1" aria-label="Más">+</button></div>
+      <button class="add" id="confirmarProd" style="flex:1;margin-left:12px;padding:14px;${faltaNota()?"opacity:.5":""}">Agregar · ${fmt(unitSel()*sel.cant)}</button>
+    </div>`;
+}
+$("#hojaProd").addEventListener("input", e=>{
+  if(e.target.id === "fPide"){ sel.nota = e.target.value; $("#confirmarProd").style.opacity = faltaNota() ? .5 : 1; }
+});
+$("#hojaProd").addEventListener("click", e=>{
+  const op = e.target.closest("[data-op]"), q = e.target.closest("[data-q]");
+  if(op){ const [i,j] = op.dataset.op.split("-").map(Number), o = sel.p.opciones[i], arr = sel.elegidas[i];
+    if(o.u) sel.elegidas[i] = [j]; else arr.includes(j) ? arr.splice(arr.indexOf(j),1) : arr.push(j);
+    renderProd(); }
+  if(q){ sel.cant = Math.max(1, sel.cant + +q.dataset.q); renderProd(); }
+  if(e.target.id === "confirmarProd"){
+    if(faltaNota()){ toast("Escribe de qué lo quieres 🙂"); const i=$("#fPide"); i && i.focus(); return; }
+    const det = (sel.p.opciones||[]).flatMap((o,i)=> sel.elegidas[i].map(j=>o.l[j]));
+    agregar(sel.p, det, sel.cant, sel.nota.trim()); cerrarTodo();
+  }
+});
+
+/* --- Carrito --- */
+function agregar(p, det, cant, nota){
+  const unit = p.precio + det.reduce((a,x)=>a+x.p,0);
+  const detalle = det.map(x=>x.n).concat(nota ? [nota] : []);
+  const clave = p.id + "|" + detalle.join(",");
+  const ex = carrito.find(l => l.clave === clave);
+  ex ? ex.cant += cant : carrito.push({ clave, id:p.id, nombre:p.corto ? p.nombre : p.nombre, foto:p.foto, det:detalle, unit, cant });
+  guardar(); pintarCarrito(); toast(`✅ ${p.corto || p.nombre} agregado`);
+}
+const totalCarrito = () => carrito.reduce((a,l)=>a+l.unit*l.cant,0);
+function pintarCarrito(){
+  const n = carrito.reduce((a,l)=>a+l.cant,0), t = totalCarrito();
+  $("#nItems").textContent = n; $("#tBarra").textContent = fmt(t);
+  $("#barra").classList.toggle("ver", n>0);
+  $("#tProductos").textContent = n; $("#tTotal").textContent = fmt(t);
+  $("#lineas").innerHTML = n ? carrito.map((l,i)=>`
+    <div class="linea"><img src="${l.foto}" alt="">
+      <div class="d"><b>${esc(l.nombre)}</b><small>${esc(l.det.join(" · ")) || "&nbsp;"}</small></div>
+      <div class="qty"><button data-l="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${l.cant}</span><button data-l="${i}" data-d="1" aria-label="Agregar uno">+</button></div>
+      <div class="pr">${fmt(l.unit*l.cant)}</div></div>`).join("")
+    : `<div class="vacio"><div>🥖</div>Tu pedido está vacío.<br>¡Agrega algo rico!</div>`;
+  $("#formPedido").style.display = n ? "" : "none";
+  actualizarWA();
+}
+$("#lineas").addEventListener("click", e=>{
+  const b = e.target.closest("[data-l]"); if(!b) return;
+  const l = carrito[+b.dataset.l]; l.cant += +b.dataset.d;
+  if(l.cant <= 0) carrito.splice(+b.dataset.l,1);
+  guardar(); pintarCarrito();
+});
+
+/* Entrega y pago */
+$("#segEntrega").addEventListener("click", e=>{
+  const b = e.target.closest("[data-entrega]"); if(!b) return;
+  entrega = b.dataset.entrega;
+  document.querySelectorAll("#segEntrega button").forEach(x=>x.classList.toggle("on", x===b));
+  $("#campoDir").hidden = entrega !== "domicilio";
+  $("#notaEnvio").hidden = entrega !== "domicilio";
+  $("#lblHora").textContent = entrega === "domicilio" ? "¿Para qué hora lo quieres?" : "¿A qué hora pasas?";
+  pintarHoras(); actualizarWA();
+});
+$("#segPago").addEventListener("click", e=>{
+  const b = e.target.closest("[data-pago]"); if(!b) return;
+  pago = b.dataset.pago;
+  document.querySelectorAll("#segPago button").forEach(x=>x.classList.toggle("on", x===b));
+  actualizarWA();
+});
+
+/* Horarios en intervalos de 15 min, hasta el cierre */
+function pintarHoras(){
+  const {min} = ahora(), st = estadoHoy(), ci = aMin(NEGOCIO.cierra);
+  const ab = aMin(NEGOCIO.abre || NEGOCIO.primerHorario);
+  const opts = [], av = $("#avisoCerrado");
+  if(st === "abierto" || st === "antes"){
+    if(st === "abierto" && min >= ab) opts.push(`<option value="Lo antes posible">Lo antes posible (~20 min)</option>`);
+    const inicio = Math.max(ab, Math.ceil((min + 20)/15)*15);
+    for(let m = inicio; m <= ci - 15; m += 15) opts.push(`<option value="Hoy ${a12(m)}">Hoy · ${a12(m)}</option>`);
+  }
+  if(!opts.length){
+    av.hidden = false;
+    av.textContent = `Por hoy ya cerramos (servicio hasta las ${a12(ci)}). Puedes enviar tu pedido para mañana y te confirmamos la hora por WhatsApp.`;
+    opts.push(`<option value="Mañana (por confirmar)">Mañana · te confirmamos la hora</option>`);
+  } else if(st === "antes"){
+    av.hidden = false; av.textContent = `Aún no abrimos: puedes apartar tu pedido desde las ${a12(ab)}.`;
+  } else av.hidden = true;
+  $("#fHora").innerHTML = opts.join("");
+}
+function mensajePedido(){
+  const nombre = $("#fNombre").value.trim(), dir = $("#fDir").value.trim(), notas = $("#fNotas").value.trim();
+  const lineas = [
+    `¡Hola ${NEGOCIO.nombre}! 🧡 Quiero hacer un pedido ${entrega === "domicilio" ? "*a domicilio*" : "para *recoger*"}:`,
+    "",
+    ...carrito.map(l=>`• ${l.cant} × ${l.nombre}${l.det.length?` (${l.det.join(", ")})`:""} — ${fmt(l.unit*l.cant)}`),
+    "",
+    `*Total: ${fmt(totalCarrito())}*${entrega === "domicilio" ? " + envío" : ""}`,
+    `👤 Nombre: ${nombre || "—"}`,
+  ];
+  if(entrega === "domicilio") lineas.push(`📍 Dirección: ${dir || "—"}`);
+  lineas.push(`🕒 ${entrega === "domicilio" ? "Entrega" : "Recojo"}: ${$("#fHora").value || "—"}`);
+  lineas.push(`💳 Pago: ${pago}`);
+  if(notas) lineas.push(`📝 Notas: ${notas}`);
+  lineas.push("", "¡Gracias!");
+  return lineas.join("\n");
+}
+function actualizarWA(){
+  const nombre = $("#fNombre").value.trim(), dir = $("#fDir").value.trim(), btn = $("#btnWA");
+  const listo = !!nombre && carrito.length > 0 && (entrega !== "domicilio" || !!dir);
+  btn.href = waLink(mensajePedido());
+  btn.classList.toggle("off", !listo);
+  $("#notaWA").innerHTML = listo ? "Se abrirá WhatsApp con tu pedido listo. Solo toca <b>Enviar</b>.<br>Te confirmamos por el mismo chat."
+    : (entrega === "domicilio" && nombre && !dir ? "Escribe tu dirección para poder enviar el pedido." : "Escribe tu nombre para poder enviar el pedido.");
+}
+["#fNombre","#fNotas","#fHora","#fDir"].forEach(s=>$(s).addEventListener("input", actualizarWA));
+$("#fHora").addEventListener("change", actualizarWA);
+$("#btnWA").addEventListener("click", ()=>{
+  try { localStorage.setItem("ce_nombre", $("#fNombre").value.trim()); localStorage.setItem("ce_dir", $("#fDir").value.trim()); } catch(e){}
+  setTimeout(()=>{ carrito = []; guardar(); pintarCarrito(); cerrarTodo(); toast("¡Pedido enviado! Te confirmamos por WhatsApp 🧡"); }, 800);
+});
+
+/* --- Hojas --- */
+function abrir(s){ $("#velo").classList.add("on"); $(s).classList.add("on"); document.body.style.overflow="hidden"; }
+function cerrarTodo(){ document.querySelectorAll(".hoja,.velo").forEach(x=>x.classList.remove("on")); document.body.style.overflow=""; }
+$("#velo").addEventListener("click", cerrarTodo);
+document.addEventListener("click", e=>{
+  if(e.target.closest("[data-cerrar]")) cerrarTodo();
+  const a = e.target.closest("[data-add]"); if(a) abrirProducto(a.dataset.add);
+  const t = e.target.closest("[data-tab]");
+  if(t){ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on", x===t));
+    const el = document.getElementById(t.dataset.tab); window.scrollTo({top: el.getBoundingClientRect().top + scrollY - 64, behavior:"smooth"}); }
+});
+$("#verCarrito").addEventListener("click", ()=>{ pintarHoras(); actualizarWA(); abrir("#hojaCarrito"); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") cerrarTodo(); });
+let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),1800); }
+
+/* --- Compartir --- */
+$("#compartir").addEventListener("click", async ()=>{
+  const url = location.href.split("#")[0].split("?")[0];
+  const datos = { title:"Comida Express", text:"¡Pide en Comida Express desde tu celular! Baguettes, tortas, antojitos, jugos y licuados 🧡", url };
+  try { if(navigator.share){ await navigator.share(datos); return; } } catch(e){ if(e.name==="AbortError") return; }
+  try { await navigator.clipboard.writeText(url); toast("Enlace copiado ✅"); }
+  catch(e){ location.href = "https://wa.me/?text=" + encodeURIComponent(datos.text + " " + url); }
+});
+
+/* --- App instalable --- */
+if("serviceWorker" in navigator && location.protocol === "https:"){
+  try { navigator.serviceWorker.register("sw.js").catch(()=>{}); } catch(e){}
+}
+
+/* --- Descargar / instalar la app --- */
+let promptInstalar = null;
+const esStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+if(esStandalone()) document.body.classList.add("instalada");
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); promptInstalar = e; });
+window.addEventListener("appinstalled", () => { document.body.classList.add("instalada"); toast("¡Listo! Ya tienes la app 🧡"); });
+$("#btnInstalar").addEventListener("click", async () => {
+  if(promptInstalar){
+    const p = promptInstalar; promptInstalar = null;
+    try {
+      await p.prompt();
+      const r = await p.userChoice; if(r.outcome === "accepted") document.body.classList.add("instalada");
+      return;
+    } catch(e){ /* si el navegador no deja instalar directo, mostramos los pasos */ }
+  }
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/i.test(ua), android = /Android/i.test(ua);
+  const pasos = ios ? [
+      "1. Abre esta página en <b>Safari</b>.",
+      "2. Toca el botón <b>Compartir</b> (el cuadrito con la flecha hacia arriba).",
+      "3. Elige <b>Agregar a pantalla de inicio</b> y toca <b>Agregar</b>."]
+    : android ? [
+      "1. Abre esta página en <b>Chrome</b>.",
+      "2. Toca el menú <b>⋮</b> (arriba a la derecha).",
+      "3. Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>."]
+    : [
+      "📱 <b>Escanea el código QR</b> con la cámara de tu celular.",
+      "Se abrirá la app; después agrégala a tu pantalla de inicio desde el menú del navegador."];
+  $("#pasosInstalar").innerHTML = pasos.map(p => `<div class="paso">${p}</div>`).join("");
+  abrir("#hojaInstalar");
+});
+$("#cerrarDescarga").addEventListener("click", () => { $("#descarga").style.display = "none"; });
+
+/* --- Inicio --- */
+$("#mapa").href = NEGOCIO.mapa;
+$("#waInfo").href = waLink("¡Hola! Tengo una pregunta 🙂"); $("#waInfo").textContent = NEGOCIO.whatsappVisible + " · Escríbenos ↗";
+$("#telInfo").href = "tel:+52" + NEGOCIO.telefono; $("#telInfo").textContent = NEGOCIO.telefonoVisible + " · Llamar";
+$("#waDesayunos").href = waLink("¡Hola! ¿Qué tienen hoy de desayunos y comidas? 🙂");
+try { $("#fNombre").value = localStorage.getItem("ce_nombre") || ""; $("#fDir").value = localStorage.getItem("ce_dir") || ""; } catch(e){}
+pintarEstado(); pintarCombos(); pintarMenu(); pintarCarrito();
+setInterval(pintarEstado, 60000);
+</script>
+</body>
+</html>
