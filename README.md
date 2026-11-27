@@ -11,3 +11,5 @@ Todo está al inicio del `<script>` de `index.html`:
 - `NEGOCIO`: WhatsApp, teléfono, horario.
 - `MENU`: productos, precios y opciones.
 - `COMBOS`: combos y precios.
+
+_Última actualización automática: 26 de noviembre de 2026._
