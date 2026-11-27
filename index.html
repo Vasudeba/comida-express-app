@@ -67,7 +67,6 @@ img{display:block;max-width:100%}
 .descarga .bt .ico{font-size:26px}
 .descarga .bt:active{transform:translateY(2px);box-shadow:0 2px 0 #C99A1E}
 .descarga .et{font-size:12px;font-weight:800;line-height:1.25;opacity:.95}
-.descarga .cerrarD{position:absolute;right:-8px;top:-6px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:18px;font-weight:900}
 .hoja .pasos{margin-top:12px;display:grid;gap:10px}
 .hoja .paso{background:#fff;border:2px solid var(--borde);border-radius:16px;padding:12px 14px;font-weight:800;font-size:15px;line-height:1.4}
 .hoja .paso b{color:var(--guinda)}
@@ -210,7 +209,6 @@ label.campo{display:block;margin-top:14px;font-weight:900;font-size:14px}
         <span class="et">Toca el botón<br>desde tu celular</span>
       </div>
     </div>
-    <button class="cerrarD" id="cerrarDescarga" aria-label="Ocultar aviso">×</button>
   </div>
 </div>
 <div class="app">
@@ -689,7 +687,6 @@ $("#btnInstalar").addEventListener("click", async () => {
   $("#pasosInstalar").innerHTML = pasos.map(p => `<div class="paso">${p}</div>`).join("");
   abrir("#hojaInstalar");
 });
-$("#cerrarDescarga").addEventListener("click", () => { $("#descarga").style.display = "none"; });
 
 /* --- Inicio --- */
 $("#mapa").href = NEGOCIO.mapa;
